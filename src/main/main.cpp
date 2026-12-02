@@ -666,6 +666,7 @@ int main(int argc, char** argv) {
 
     game::achievements::init();
     game::cheats::init();
+    game::init_multiplayer();
 
     // GAME_AUTOSTART is a development aid: start the game as soon as the
     // launcher opens, so test runs need no clicks. Requires a ROM that was

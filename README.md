@@ -34,6 +34,7 @@ The downloads above are always the latest release; older ones are on the [releas
 
 ## What's new
 
+- **1.2.3:** 2P VS gives each player their own controller. Choosing 2P VS opens **Assign Controllers**, where each player presses a button on their controller (or a key, for the keyboard). Before, every controller moved both riders.
 - **1.2.2:** With a TV background on, the game renders at the same resolution as without one and is scaled into the TV's screen. This is another fix for thin lines through 2D pictures in full screen.
 - **1.2.1:** With a TV background on, logos, menus and text no longer get thin lines through them, and the N64 Solid background puts the game in the middle of the TV.
 - **1.2:** New **N64 Slowdown** setting (off by default). The game always runs at full speed at 30, 60 and 120 fps; with this on, busy scenes slow down as they did on the console. The amount is an estimate for now.
@@ -62,7 +63,7 @@ Every enhancement can be turned off to get the N64 look back. All of them are on
 | CRT Filter | **Scanlines** or a full **CRT** look (off by default) |
 | TV Background | Shows the game on a TV in a room, like RetroArch bezels. Put PNG pictures in the `backgrounds` folder (next to the program or in the app data folder); the game goes in the flat screen area in the middle, and a transparent `<name>_Led.png` is drawn on top (off by default) |
 
-Keyboard, mouse and gamepads all work, and controls can be remapped in Controls. The Mods menu loads RT64 texture packs and code mods.
+Keyboard, mouse and gamepads all work, and controls can be remapped in Controls. In 2P VS, each player picks their own controller (or the keyboard) when the mode starts; every other mode takes input from any controller. The Mods menu loads RT64 texture packs and code mods.
 
 ## Cheats
 

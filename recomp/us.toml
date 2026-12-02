@@ -77,6 +77,12 @@ text = "    { void game_pi_raw_dma(uint8_t*, recomp_context*); game_pi_raw_dma(r
 func = "osPiRawStartDma_bootup"
 text = "    { void game_pi_raw_dma(uint8_t*, recomp_context*); game_pi_raw_dma(rdram, ctx); return; }"
 
+# Local multiplayer (src/game/multiplayer.cpp). GameFlow_startMode gets the
+# new flow mode in $a1; 2 (HEAD2HEAD) is the 2-player game.
+[[patches.hook]]
+func = "bootup_010FEC"
+text = "    { void game_flow_start_mode(recomp_context*); game_flow_start_mode(ctx); }"
+
 # Draw distance (src/game/draw_distance.cpp).
 # The land object picks which rows of the course grid to draw each frame and
 # stores the first and last row in the camera (+0x10C, +0x110).
