@@ -16,7 +16,8 @@ problem happens.
 Needs Windows 10 or 11 (64-bit) and a GPU with Vulkan (the default) or Direct3D 12 (selectable in Settings > Graphics).
 The ROM is not included.
 
-Changes in 1.2.3: 2P VS gives each player their own controller. Choosing
+Changes in 1.2.3: Local multiplayer is fixed: both controllers no longer
+control the same player. 2P VS gives each player their own controller. Choosing
 2P VS opens "Assign Controllers": player 1 presses a button on their
 controller (or a key, to use the keyboard), then player 2 does the same, and
 then choose Confirm. Before, every controller moved both riders. The other
