@@ -39,6 +39,10 @@ namespace game {
     void add_vsync_option(recomp::config::Config& graphics);
     void update_vsync();
 
+    // Fog option (fog.cpp), passed to the renderer every frame by update_fog.
+    void add_fog_option(recomp::config::Config& graphics);
+    void update_fog();
+
     // Local multiplayer (multiplayer.cpp): limits the input library to two players.
     void init_multiplayer();
 

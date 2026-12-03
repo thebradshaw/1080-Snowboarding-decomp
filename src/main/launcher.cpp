@@ -521,6 +521,7 @@ void build_launcher(LauncherMenu* menu) {
         add_config_row(context, settings_view, "n64_slowdown");
         add_heading(context, settings_view, "View");
         add_config_row(context, settings_view, "draw_distance");
+        add_config_row(context, settings_view, "fog");
         add_config_row(context, settings_view, "field_of_view");
         add_config_row(context, settings_view, "rider_shadow");
         add_config_row(context, settings_view, "ice_reflection");

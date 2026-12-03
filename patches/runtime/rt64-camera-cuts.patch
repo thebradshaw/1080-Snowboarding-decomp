@@ -416,10 +416,30 @@ index 5ecaf70..6ecfdbd 100644
      struct GBI;
  
 diff --git a/src/hle/rt64_rsp.cpp b/src/hle/rt64_rsp.cpp
-index 1da2550..9063526 100644
+index 1da2550..fbe2e5e 100644
 --- a/src/hle/rt64_rsp.cpp
 +++ b/src/hle/rt64_rsp.cpp
-@@ -207,6 +207,95 @@ namespace RT64 {
+@@ -12,11 +12,19 @@
+ #include "gbi/rt64_f3d.h"
+ #include "shared/rt64_rsp_fog.h"
+ 
++#include <atomic>
++
+ #include "rt64_interpreter.h"
+ #include "rt64_state.h"
+ 
+ //#define LOG_SPECIAL_MATRIX_OPERATIONS
+ 
++static std::atomic<bool> rt64FogEnabled{ true };
++
++extern "C" void rt64_set_fog_enabled(bool enabled) {
++    rt64FogEnabled.store(enabled, std::memory_order_relaxed);
++}
++
+ namespace RT64 {
+     // RSP
+ 
+@@ -207,6 +215,95 @@ namespace RT64 {
          matrixCommon(floatMatrix, address, params);
      }
  
@@ -515,7 +535,7 @@ index 1da2550..9063526 100644
      void RSP::popMatrix(uint32_t count) {
          while (count--) {
              if (modelMatrixStackSize > 1) {
-@@ -503,6 +592,8 @@ namespace RT64 {
+@@ -503,6 +600,8 @@ namespace RT64 {
  
      template<bool addEmptyVelocity, uint32_t vertexSize>
      void RSP::setVertexCommon(uint32_t rdramAddress, uint32_t dstIndex, uint32_t dstMax) {
@@ -524,7 +544,31 @@ index 1da2550..9063526 100644
          const int workloadCursor = state->ext.workloadQueue->writeCursor;
          Workload &workload = state->ext.workloadQueue->workloads[workloadCursor];
  
-@@ -1142,18 +1233,62 @@ namespace RT64 {
+@@ -624,11 +723,21 @@ namespace RT64 {
+ 
+         const bool usesFog = (geometryMode & G_FOG);
+         if (usesFog) {
+-            if (fogChanged) {
++            // The game's Fog option (rt64_set_fog_enabled): with fog off, every fogged vertex gets a fog
++            // amount of 0, so the blender keeps the surface color.
++            const bool fogOff = !rt64FogEnabled.load(std::memory_order_relaxed);
++            if (fogChanged || (fogOff != vertexFogOff)) {
+                 auto &rspFogVector = workload.drawData.rspFog;
+                 vertexFogIndex = static_cast<uint32_t>(rspFogVector.size());
+-                rspFogVector.emplace_back(fog);
++                interop::RSPFog usedFog = fog;
++                if (fogOff) {
++                    usedFog.mul = 0.0f;
++                    usedFog.offset = 0.0f;
++                }
++
++                rspFogVector.emplace_back(usedFog);
+                 fogChanged = false;
++                vertexFogOff = fogOff;
+             }
+ 
+             // Fog index is encoded as the real index + 1 to use 0 as the "fog disabled" index.
+@@ -1142,18 +1251,62 @@ namespace RT64 {
              fbPair.scissorRect.merge(scissorRect);
  
              FixedRect drawRect;
@@ -587,7 +631,7 @@ index 1da2550..9063526 100644
                  fbPair.drawColorRect.merge(drawRect);
                  if (otherModeStack[otherModeStackSize - 1].zUpd()) {
                      fbPair.drawDepthRect.merge(drawRect);
-@@ -1162,6 +1297,9 @@ namespace RT64 {
+@@ -1162,6 +1315,9 @@ namespace RT64 {
          }
  
          drawCall.triangleCount++;
@@ -598,10 +642,18 @@ index 1da2550..9063526 100644
  
      void RSP::drawIndexedTri(uint32_t a, uint32_t b, uint32_t c) {
 diff --git a/src/hle/rt64_rsp.h b/src/hle/rt64_rsp.h
-index 61bb3b1..bf80c56 100644
+index 61bb3b1..9255c8a 100644
 --- a/src/hle/rt64_rsp.h
 +++ b/src/hle/rt64_rsp.h
-@@ -241,6 +241,7 @@ namespace RT64 {
+@@ -168,6 +168,7 @@ namespace RT64 {
+         uint32_t vertexLookAtIndex;
+         uint32_t vertexColorPDAddress;
+         bool fogChanged;
++        bool vertexFogOff = false;
+         bool lightsChanged;
+         bool lookAtChanged;
+         interop::RSPLookAt lookAt;
+@@ -241,6 +242,7 @@ namespace RT64 {
          void matrixCommon(const hlslpp::float4x4 &floatMatrix, uint32_t address, uint8_t params);
          void matrix(uint32_t address, uint8_t params);
          void matrixFloat(uint32_t address, uint8_t params);
