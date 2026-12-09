@@ -1,6 +1,7 @@
 #ifndef GAME_CONFIG_H
 #define GAME_CONFIG_H
 
+#include <cstddef>
 #include <string_view>
 
 namespace recomp::config { class Config; }
@@ -42,6 +43,9 @@ namespace game {
     // Fog option (fog.cpp), passed to the renderer every frame by update_fog.
     void add_fog_option(recomp::config::Config& graphics);
     void update_fog();
+    // The per-course Fog options, in display order.
+    size_t fog_course_option_count();
+    const char* fog_course_option_id(size_t index);
 
     // Local multiplayer (multiplayer.cpp): limits the input library to two players.
     void init_multiplayer();

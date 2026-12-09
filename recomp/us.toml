@@ -84,11 +84,12 @@ func = "bootup_010FEC"
 text = "    { void game_flow_start_mode(recomp_context*); game_flow_start_mode(ctx); }"
 
 # Fog (src/game/fog.cpp). BGBox_display skips the sky box when the scene fog
-# is thick; with fog off it always draws it.
+# is thick; with fog off it always draws it. Also reads the current course for
+# the per-course Fog options.
 [[patches.hook]]
 func = "bootup_000D94"
 before_vram = 0x81000DB0
-text = "    { void game_fog_sky_box(recomp_context*); game_fog_sky_box(ctx); }"
+text = "    { void game_fog_sky_box(uint8_t*, recomp_context*); game_fog_sky_box(rdram, ctx); }"
 
 # Draw distance (src/game/draw_distance.cpp).
 # The land object picks which rows of the course grid to draw each frame and

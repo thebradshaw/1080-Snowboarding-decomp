@@ -34,6 +34,7 @@ The downloads above are always the latest release; older ones are on the [releas
 
 ## What's new
 
+- **1.2.5:** Fog can be set **per course**. A new **Fog by Course** list has an On/Off option for each course, so you can remove the fog on some courses and keep it on others.
 - **1.2.4:** New **Fog** setting. **Off** removes the fog everywhere in the game, so far scenery stays clear.
 - **1.2.3:** **Local multiplayer is fixed.** The reported problem of both controllers controlling the same player in 2P VS should be gone. 2P VS now gives each player their own controller. Choosing 2P VS opens **Assign Controllers**, where each player presses a button on their controller (or a key, for the keyboard). Before, every controller moved both riders.
 - **1.2.2:** With a TV background on, the game renders at the same resolution as without one and is scaled into the TV's screen. This is another fix for thin lines through 2D pictures in full screen.
@@ -57,6 +58,7 @@ Every enhancement can be turned off to get the N64 look back. All of them are on
 | VSync | **On** (the default) keeps the picture from tearing; **Off** shows frames as soon as they are ready |
 | Draw Distance | **Original**, **Extended** (about three times as far) or **Maximum** (the whole course at once, the default) |
 | Fog | **On** (the default) keeps the game's fog; **Off** removes it everywhere. Best with the Maximum draw distance |
+| Fog by Course | One On/Off option per course (all **On** by default); **Off** removes the fog on that course only |
 | Field of View | 100% matches the N64; higher shows more of the course |
 | HD Board Textures | Sharper, 4x upscaled snowboard graphics with smooth edges (on by default) |
 | Board Thickness | **Thick** gives the boards on the board select screen a solid edge; **Original** keeps them paper thin |

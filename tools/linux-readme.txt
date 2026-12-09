@@ -1,4 +1,4 @@
-1080 Snowboarding: Recompiled 1.2.4 for Linux (experimental)
+1080 Snowboarding: Recompiled 1.2.5 for Linux (experimental)
 
 This Linux build is new and has not been tested on real machines yet, so it
 may not work everywhere. The Windows build is the main one.
@@ -26,7 +26,8 @@ TV backgrounds: put PNG pictures in the "backgrounds" folder here (or in
 the TV Background setting. Cheats: choose Cheats on the launcher.
 N64 Slowdown (new in 1.2): slows busy scenes down the way the N64 did.
 
-Fog (new in 1.2.4): set it to Off to remove the fog everywhere.
+Fog (new in 1.2.4): set it to Off to remove the fog everywhere. Fog by Course
+(new in 1.2.5): turn single courses Off to remove the fog only there.
 2P VS (new in 1.2.3): each player presses a button on their own controller
 (or a key, for the keyboard) on the Assign Controllers screen.
 
