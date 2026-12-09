@@ -1,4 +1,4 @@
-1080 Snowboarding: Recompiled 1.2.4 for Windows
+1080 Snowboarding: Recompiled 1.2.5 for Windows
 
 1. Unzip this folder anywhere (use a new folder, not over an older version).
 2. Run 1080SnowboardingRecompiled.exe.
@@ -15,6 +15,11 @@ problem happens.
 
 Needs Windows 10 or 11 (64-bit) and a GPU with Vulkan (the default) or Direct3D 12 (selectable in Settings > Graphics).
 The ROM is not included.
+
+Changes in 1.2.5: Fog can be set per course. The launcher's new "Fog by
+Course" list (also in Settings > Graphics) has an On/Off option for each
+course (all On by default). Turn a course Off to remove the fog there only.
+The main Fog option still removes it everywhere when set to Off.
 
 Changes in 1.2.4: New Fog setting (launcher main page and Settings >
 Graphics, on by default). Off removes the fog everywhere in the game, so far
