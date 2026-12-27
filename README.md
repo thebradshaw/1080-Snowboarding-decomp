@@ -7,6 +7,7 @@
   &nbsp;
   <a href="https://github.com/thebradshaw/1080-Snowboarding-decomp/releases/latest/download/1080SnowboardingRecompiled-linux-x64.tar.gz"><img alt="Download for Linux (experimental)" src="https://img.shields.io/badge/Download-Linux%20(experimental)-555555?style=for-the-badge&logo=linux&logoColor=white" height="44"></a>
 </p>
+<p align="center"><a href="https://quiverlauncher.com/apps/1080-snowboarding-decomp"><img alt="1080° Snowboarding: Recompiled is available on Quiver Launcher" src="docs/quiver-launcher.png" height="56"></a></p>
 <p align="center"><a href="https://github.com/thebradshaw/1080-Snowboarding-decomp/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/thebradshaw/1080-Snowboarding-decomp?label=latest%20release&style=flat-square"></a></p>
 
 <p align="center"><img alt="Crystal Lake in widescreen" src="docs/screenshots/crystal-lake.jpg" width="820"></p>
